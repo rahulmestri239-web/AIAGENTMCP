@@ -4,7 +4,9 @@
   "description": "Playwright testing framework for AI Agent MCP",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
+    "test": "mocha tests/**/*.mocha.js",
+    "test:mocha": "mocha tests/**/*.mocha.js",
+    "test:playwright": "playwright test",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
@@ -20,7 +22,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.40.0"
-  },
-  "dependencies": {}
+    "@playwright/test": "^1.40.0",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5"
+  }
 }

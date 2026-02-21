@@ -17,34 +17,45 @@ npm install
 
 This will install Playwright and its dependencies, including browser binaries.
 
+
 ## Running Tests
 
-### Run all tests
+### Run all Mocha (POM) tests
 ```bash
 npm test
 ```
 
-### Run tests in UI mode
+### Run all Playwright tests
+```bash
+npm run test:playwright
+```
+
+### Run tests in UI mode (Playwright)
 ```bash
 npm run test:ui
 ```
 
-### Run tests in headed mode (visible browser)
+### Run tests in headed mode (Playwright, visible browser)
 ```bash
 npm run test:headed
 ```
 
-### Run tests in debug mode
+### Run tests in debug mode (Playwright)
 ```bash
 npm run test:debug
 ```
 
-### Run a specific test file
+### Run a specific Playwright test file
 ```bash
-npx playwright test tests/example.spec.ts
+npx playwright test tests/example.spec.js
 ```
 
-### Run tests matching a pattern
+### Run a specific Mocha POM test file
+```bash
+npx mocha tests/ecommerce-login-purchase.mocha.js
+```
+
+### Run Playwright tests matching a pattern
 ```bash
 npx playwright test -g "should have title"
 ```
@@ -65,17 +76,21 @@ After running tests, view the HTML report:
 npm run report
 ```
 
+
 ## Project Structure
 
 ```
 tests/
-├── example.spec.ts      # Example test cases
-├── ui.spec.ts           # UI interaction tests
-└── ...                  # Add more test files here
+├── ecommerce-login-purchase.spec.js      # Playwright test
+├── ecommerce-login-purchase.mocha.js     # Mocha/Chai POM test
+├── pages/                                # Page Object Models
+│   ├── LoginPage.js
+│   ├── ProductsPage.js
+│   ├── CartPage.js
+│   └── CheckoutPage.js
 
-playwright.config.ts     # Playwright configuration
+playwright.config.js     # Playwright configuration
 package.json            # Project dependencies and scripts
-tsconfig.json           # TypeScript configuration
 ```
 
 ## Configuration
